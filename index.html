@@ -282,14 +282,14 @@ const Z = [
   desain:'Lembut dan ceria: sandaran kasur hijau sage bergaris, lengkung ber-LED di dinding panel, hiasan awan, rak ceruk lengkung, lemari tinggi dua warna, meja belajar dengan rak dinding, kursi putih, karpet bulat pastel, kipas plafon, dan lantai keramik motif kayu.',
   pintu:'Pintu P2 (±82 cm) membuka KE DALAM kamar, engsel di sisi dinding kamar utama.',
   jendela:'Satu jendela (±77 cm) di dinding belakang, di samping kasur.',
-  amati:['Saklar dan stop kontak di sebelah kiri pintu, sesuai gambar instalasi; ditambah lampu tidur di plafon dengan saklar di samping kasur','Satu titik lampu di tengah ruang; di model ini dipasang kipas plafon berlampu','Meja belajar di samping kasur, dekat jendela'],
+  amati:['Saklar dan stop kontak di sebelah kiri pintu, sesuai gambar instalasi; ditambah lampu tidur di plafon dengan saklar di samping kasur','Satu titik lampu di tengah ruang; di model ini dipasang kipas plafon berlampu','Meja belajar di samping kasur, dekat jendela','Lemari pakaian dengan pintu yang bisa dibuka: bagian gantung baju, rak lipatan baju, dua laci perhiasan, dan pintu bercermin'],
   tips:'Bagi penulis tangan kanan, cahaya dari sisi kiri meja belajar mencegah bayangan tangan di buku.'},
  {id:'utama',lantai:'Keramik motif kayu, doff (sama dengan kamar anak)',nama:'Kamar Utama',en:'Master bedroom',zona:'Privat',uk:'5,00 × 3,00 m',luas:15.0,rect:[[8.7,3.0,13.7,6.0]],sp:[9.3,3.45,-2.3],acc:'#7b8a4c',
   fungsi:'Kamar tidur orang tua, ruang paling privat di rumah. Label “5x3” pada denah berarti 5,00 m × 3,00 m.',
   desain:'Hijau zaitun yang tenang: kasur berlapis kain dengan lampu LED di bawahnya, dinding lengkung hijau ber-LED dengan lukisan daun, panel kayu bergaris, nakas melayang, lampu gantung bola, kipas plafon berbilah kayu, lantai keramik motif kayu, lemari putih tinggi, meja rias melayang dengan cermin oval ber-LED, dan karpet bermotif gelombang.',
   pintu:'Pintu P2 (±82 cm) membuka KE DALAM kamar, engsel di sisi kamar anak.',
   jendela:'Satu jendela ganda (±1,5 m) di dinding belakang.',
-  amati:['Kasur mengikuti denah: kepala di dinding dapur, sisi kasur rapat ke dinding ruang keluarga','Dua titik lampu: lampu plafon dekat pintu dan kipas berlampu di atas kasur','Saklar di sebelah kanan pintu, lalu stop kontak; ditambah lampu tidur di plafon dengan saklar di samping kasur'],
+  amati:['Kasur mengikuti denah: kepala di dinding dapur, sisi kasur rapat ke dinding ruang keluarga','Dua titik lampu: lampu plafon dekat pintu dan kipas berlampu di atas kasur','Lemari pakaian dengan pintu yang bisa dibuka: bagian gantung baju, rak lipatan baju, dua laci perhiasan, dan pintu bercermin','Saklar di sebelah kanan pintu, lalu stop kontak; ditambah lampu tidur di plafon dengan saklar di samping kasur'],
   tips:'Kasur yang rapat ke satu dinding menghemat ruang, tetapi sisi lainnya perlu jalur ±60 cm untuk naik turun kasur.'},
  {id:'dapur',lantai:'Keramik motif teraso abu muda 40/40, doff',nama:'Dapur',en:'Kitchen',zona:'Servis',uk:'4,50 × 3,00 m',luas:13.4,rect:[[13.7,3.0,18.18,5.5],[15.2,5.5,18.18,6.0],[14.9,0,16.2,3.0]],sp:[14.3,3.5,-2.0],acc:'#8a5a36',
   fungsi:'Ruang servis untuk memasak, dengan pintu belakang di ceruk, pintu samping, dan lorong 1,30 m menuju WC dan kamar mandi.',
@@ -753,6 +753,33 @@ function curtain(ax,L,sd,a,b,sides=[-1,1],short=false){const g=wg(ax,L,sd,(a+b)/
   const cw=sides.length===2?outer:outer+w/2;C.p.push({m,ow:pw,oc:s2*(w/2+0.05),cw,cc:s2*(outer-cw/2)})}
  const rod=new S.Mesh(new S.CylinderGeometry(0.012,0.012,w+0.85,8),M.gold);rod.rotation.z=Math.PI/2;rod.position.set(0,2.38,0.02);g.add(rod);
  hot(g,zn,'Gorden','Gorden tipis (vitrase) berwarna krem dengan rel emas. Klik gorden untuk menutup atau membukanya.');g.traverse(o=>{if(o.isMesh)o.userData.curt=C});return g}
+function wardrobe2(ax,L,sd,c,W,H,D,zone,lowMat,title){const g=wg(ax,L,sd,c);const B=new S.Group();g.add(B);const cw=M.whiteG,t=0.02;
+ box(W,H,t,cw,0,0,t/2,B);for(const x of [-W/2+t/2,W/2-t/2])box(t,H,D,cw,x,0,D/2,B);box(W,t,D,cw,0,H-t,D/2,B);box(W-0.04,0.07,D-0.04,M.blackM,0,0,D/2,B);box(W,t,D,cw,0,0.07,D/2,B);
+ const Wh=Math.round(W*0.55*100)/100,xd=-W/2+Wh;box(t,H-0.09,D-0.02,cw,xd,0.07,D/2,B);
+ const ry=H-0.42;const rod=new S.Mesh(new S.CylinderGeometry(0.012,0.012,Wh-0.04,10),M.chrome);rod.rotation.z=Math.PI/2;rod.position.set(-W/2+Wh/2,ry,D/2);B.add(rod);box(Wh-0.02,t,D-0.02,cw,-W/2+Wh/2,ry+0.14,D/2,B);
+ const pal=['#f6f3ee','#1f2a44','#c0643a','#9fb4c7','#7b8a4c','#e7d5bb','#2b2b2b','#d9b273','#a35d6a'];const n=Math.floor((Wh-0.1)/0.065);
+ for(let i=0;i<n;i++){const x=-W/2+0.06+i*0.065;const hg=new S.Mesh(new S.TorusGeometry(0.03,0.004,4,12,Math.PI),M.walnut);hg.position.set(x,ry-0.03,D/2);hg.rotation.y=Math.PI/2;B.add(hg);
+  const len=0.55+((i*37)%5)*0.11;box(0.014,0.04,0.36,M.walnut,x,ry-0.06,D/2,B);box(0.016,len,0.4,fab(pal[i%pal.length]),x,ry-0.06-len,D/2,B)}
+ for(const [x,cc] of [[-W/2+0.2,'#d8ccba'],[-W/2+0.5,'#b5a48a']])box(0.26,0.2,0.32,std({color:cc,roughness:.8}),x,ry+0.16,D/2,B);
+ const xs0=xd+t/2,xs1=W/2-t,sw=xs1-xs0,sc=(xs0+xs1)/2;
+ for(let y=0.45,k=0;y<H-0.3;y+=0.4,k++){box(sw,t,D-0.03,cw,sc,y,D/2,B);const ns=sw>0.5?2:1;for(let q=0;q<ns;q++){const xx=sc+(ns===2?(q-0.5)*sw/2:0);for(let l=0;l<3+((k+q)%2);l++)box(Math.min(0.26,sw/ns-0.05),0.045,0.28,fab(pal[(k*3+q*2+l)%pal.length]),xx,y+t+l*0.047,D/2+0.02,B)}}
+ const vel=std({color:'#6b1f2e',map:fabric,roughness:1});
+ [0.09,0.265].forEach((y0,i)=>{const dg=new S.Group();g.add(dg);box(sw-0.02,0.16,0.02,M.oak,sc,y0,D-0.045,dg);box(0.12,0.012,0.012,M.gold,sc,y0+0.12,D-0.03,dg);
+  box(sw-0.06,0.01,D-0.12,M.whiteG,sc,y0+0.02,D/2-0.02,dg);for(const x of [sc-sw/2+0.035,sc+sw/2-0.035])box(0.01,0.08,D-0.12,M.whiteG,x,y0+0.02,D/2-0.02,dg);box(sw-0.06,0.08,0.01,M.whiteG,sc,y0+0.02,0.06,dg);
+  box(sw-0.08,0.006,D-0.14,vel,sc,y0+0.03,D/2-0.02,dg);for(let k2=1;k2<3;k2++)box(0.006,0.04,D-0.14,M.gold,sc-sw/2+0.04+k2*(sw-0.08)/3,y0+0.036,D/2-0.02,dg);
+  const zc=D/2-0.02;for(let k2=0;k2<3;k2++){const r=new S.Mesh(new S.TorusGeometry(0.014,0.004,6,14),M.gold);r.position.set(sc-sw/2+0.09+k2*0.03,y0+0.05,zc-0.08);r.rotation.x=Math.PI/2;dg.add(r)}
+  const nk=new S.Mesh(new S.TorusGeometry(0.055,0.003,4,28),i?M.chrome:M.gold);nk.rotation.x=Math.PI/2;nk.position.set(sc,y0+0.04,zc);dg.add(nk);sph(0.008,M.white,sc,y0+0.04,zc+0.055,dg);
+  for(let k2=0;k2<4;k2++)sph(0.007,i?M.white:M.gold,sc+sw/2-0.1+(k2%2)*0.03,y0+0.042,zc+0.06+Math.floor(k2/2)*0.03,dg);if(i){cyl(0.02,0.02,0.008,M.chrome,sc+sw/2-0.09,y0+0.036,zc-0.08,dg,16);box(0.012,0.004,0.08,M.blackM,sc+sw/2-0.09,y0+0.036,zc-0.08,dg)}
+  const sl={g:dg,open:false,cur:0,target:0,shift:0.3,ax:'z'};slides.push(sl);hot(dg,zone,'Laci perhiasan','Laci berlapis beludru dengan sekat untuk cincin, kalung, anting'+(i?', dan jam tangan':'')+'. Klik laci untuk menarik atau menutupnya (buka pintu lemari dulu).');dg.traverse(m=>{if(m.isMesh)m.userData.slide=sl})});
+ const segs=[];const addSec=(x0,x1)=>{const w=x1-x0;if(w>0.7){segs.push([x0,x0+w/2,1],[x0+w/2,x1,-1])}else segs.push([x0,x1,1])};addSec(-W/2,xd);addSec(xd,W/2);
+ const mi=segs.length-2;
+ segs.forEach(([x0,x1,dir],i)=>{const dw=x1-x0-0.004,piv=new S.Group();piv.position.set(dir>0?x0+0.002:x1-0.002,0,D+0.01);g.add(piv);const lh=H-0.08;
+  if(lowMat){box(dw,0.85,0.02,lowMat,dir*dw/2,0.075,0,piv);box(dw,lh-0.85,0.02,M.whiteG,dir*dw/2,0.925,0,piv)}else box(dw,lh,0.02,M.whiteG,dir*dw/2,0.075,0,piv);
+  box(0.015,0.35,0.02,M.gold,dir*(dw-0.05),H*0.42,0.02,piv);
+  if(i===mi){box(dw-0.12,H-0.55,0.006,M.mirror,dir*dw/2,0.32,0.014,piv,false);box(dw-0.1,0.02,0.01,M.gold,dir*dw/2,0.31,0.014,piv);box(dw-0.1,0.02,0.01,M.gold,dir*dw/2,H-0.24,0.014,piv)}
+  const d={piv,open:false,ang:0,full:-dir*1.75,target:0};doors.push(d);
+  hot(piv,zone,i===mi?'Pintu lemari bercermin':'Pintu lemari pakaian',(i===mi?'Pintu lemari dengan cermin badan penuh di sisi luarnya. ':'')+'Klik pintu untuk membuka atau menutup.');piv.traverse(m=>{if(m.isMesh)m.userData.door=d})});
+ hot(B,zone,title,`Lemari ${Math.round(W*100)} cm, tinggi ${Math.round(H*100)} cm, kedalaman ${Math.round(D*100)} cm. Sisi kiri untuk menggantung baju (gantungan di rel krom, rak atas untuk kotak), sisi kanan rak untuk lipatan baju dan dua laci perhiasan di bawah. Salah satu pintu bercermin. Sisakan ruang bebas ±60 cm di depannya untuk membuka pintu.`);return g}
 function palm(x,z,s=1,potMat=M.pot){const g=grp(x,z);cyl(0.2*s,0.16*s,0.55*s,potMat,0,0,0,g);for(let i=0;i<14;i++){const a=i*2.4,el=0.5+R()*0.7,len=(0.55+R()*0.35)*s;const st=new S.Group();st.position.y=0.55*s;st.rotation.set(0,a,0);g.add(st);const stem=cyl(0.008,0.01,(0.6+R()*0.7)*s,M.trunk,0,0,0,st,6);stem.rotation.z=(R()-.5)*0.3;const lf=new S.Mesh(new S.SphereGeometry(0.5,10,6),i%2?M.leaf:M.leaf2);lf.scale.set(0.09*s,0.02*s,len);lf.position.set(0,(0.9+R()*0.6)*s,len*0.35);lf.rotation.x=-el;lf.castShadow=true;st.add(lf)}return g}
 function bigLeaf(x,z,s=1){const g=grp(x,z);cyl(0.2*s,0.17*s,0.45*s,M.blackM,0,0,0,g);for(let i=0;i<9;i++){const st=new S.Group();st.position.y=0.45*s;st.rotation.y=i*0.7;g.add(st);const h=(0.6+R()*0.6)*s;cyl(0.01,0.012,h,M.leaf2,0,0,0.05*i%0.2,st,6).rotation.x=0.15;const lf=new S.Mesh(new S.SphereGeometry(0.5,12,8),M.leaf);lf.scale.set(0.2*s,0.02,0.5*s);lf.position.set(0,h+0.18*s,0.12);lf.rotation.x=-0.9;lf.castShadow=true;st.add(lf)}return g}
 function plant(x,z,s=1,par=house,potMat=M.pot,y=0){const g=grp(x,z,0,par,y);cyl(0.12*s,0.1*s,0.2*s,potMat,0,0,0,g,14);for(let i=0;i<5;i++)sph(0.12*s,i%2?M.leaf:M.leaf2,(R()-.5)*0.14*s,0.26*s+i*0.05*s,(R()-.5)*0.14*s,g);return g}
@@ -855,8 +882,12 @@ curtain('z',0,1,12.06,13.61);
   const d={piv,open:false,ang:0,full:-1.75,target:0};doors.push(d);piv.userData.fd=d}
  for(const z of [0.093,0.82])box(0.74,2.7,0.035,M.walnut,14.48,0,z,f);box(0.74,0.85,0.76,M.creamG,14.48,1.85,0.456,f);box(0.012,0.012,0.7,M.led,14.105,1.84,0.456,f,false);
  hot(f,'makan','Kulkas di sudut ruang makan','Kulkas dua pintu di sudut kanan ruang makan, menghadap ruang keluarga, dibingkai lemari kayu tinggi. Klik pintu atas (freezer) atau pintu bawah untuk membuka dan menutupnya. Stop kontaknya di dinding sekat, di sebelah kulkas, setinggi ±1,10 m.');f.traverse(o=>{if(o.userData.fd){const d=o.userData.fd;o.traverse(m=>{if(m.isMesh)m.userData.door=d})}})}
-{const g=wg('x',14.9,-1,1.3,-0.025);box(0.85,0.75,0.4,M.whiteG,0,0,0.2,g);box(0.87,0.035,0.42,M.walnut,0,0.75,0.21,g);for(const p of [-0.21,0.21])box(0.003,0.66,0.005,M.blackM,p,0.05,0.405,g);box(0.1,0.18,0.1,M.blackM,-0.2,0.785,0.2,g);sph(0.025,M.bulb,-0.2,0.86,0.2,g);vase(0.22,0.785,0.2,M.whiteG,0.32,0.07,g);flowers(0.22,0.2,M.flowerY,0.6,g,1.08);
- hot(g,'makan','Bufet putih','Lemari kecil bertop kayu, dipindah ke sebelah kulkas di dinding sekat ruang makan.')}
+{const g=wg('x',14.9,-1,1.3,-0.025);box(0.85,0.75,0.02,M.whiteG,0,0,0.01,g);for(const x of [-0.415,0.415])box(0.02,0.75,0.4,M.whiteG,x,0,0.2,g);box(0.85,0.06,0.38,M.blackM,0,0,0.2,g);box(0.81,0.02,0.38,M.whiteG,0,0.06,0.2,g);box(0.81,0.015,0.36,M.whiteG,0,0.4,0.2,g);box(0.87,0.035,0.42,M.walnut,0,0.75,0.21,g);
+ for(let k=0;k<6;k++)cyl(0.1,0.095,0.012,M.white,-0.2,0.08+k*0.014,0.2,g,20);for(let k=0;k<3;k++)box(0.25,0.03,0.22,fab(['#f1ece0','#c0643a','#7b8a4c'][k]),0.18,0.08+k*0.032,0.2,g);
+ for(let k=0;k<4;k++)cyl(0.03,0.026,0.1,M.glassC,-0.28+k*0.075,0.415,0.16,g,12);cyl(0.06,0.06,0.16,M.glassC,0.22,0.415,0.2,g,16);cyl(0.055,0.055,0.1,std({color:'#8a5a36',roughness:.9}),0.22,0.42,0.2,g,16);
+ for(const [hx,dir] of [[-0.413,1],[0.413,-1]]){const piv=new S.Group();piv.position.set(hx,0.065,0.41);g.add(piv);box(0.408,0.67,0.02,M.whiteG,dir*0.204,0,0,piv);box(0.012,0.14,0.012,M.blackM,dir*0.37,0.4,0.016,piv);
+  const d={piv,open:false,ang:0,full:-dir*1.7,target:0};doors.push(d);hot(piv,'makan','Pintu bufet','Bufet dua pintu. Di dalamnya rak berisi piring saji, taplak meja, gelas, dan toples. Klik pintu untuk membuka atau menutup.');piv.traverse(m=>{if(m.isMesh)m.userData.door=d})}box(0.1,0.18,0.1,M.blackM,-0.2,0.785,0.2,g);sph(0.025,M.bulb,-0.2,0.86,0.2,g);vase(0.22,0.785,0.2,M.whiteG,0.32,0.07,g);flowers(0.22,0.2,M.flowerY,0.6,g,1.08);
+ hot(g,'makan','Bufet putih','Lemari kecil dua pintu bertop kayu di sebelah kulkas. Pintunya bisa dibuka: rak bawah untuk piring saji dan taplak, rak atas untuk gelas dan toples.')}
 
 /* ================= KAMAR ANAK ================= */
 {const pc=M.paint('#efe3d1');slats('z',6.0,-1,5.275,6.42,0,2.8,pc,0.04,0.012,0.03);
@@ -869,10 +900,18 @@ curtain('z',0,1,12.06,13.61);
  const bear=new S.Group();bear.position.set(0.0,0.6,0.4);g.add(bear);const bm=fab('#e7d5bb');sph(0.12,bm,0,0.1,0,bear,1,1,0.8);sph(0.09,bm,0,0.27,0,bear);for(const s of [-1,1])sph(0.035,bm,s*0.065,0.34,0,bear);sph(0.035,M.creamF,0,0.25,0.08,bear);
  hot(g,'anak','Kasur single sandaran sage','Kasur 120 × 200 cm pada posisi denah, sandaran berlapis kain hijau sage bergaris vertikal, dan boneka beruang di atas bantal.')}
 {const n=grp(6.82,5.72);box(0.42,0.5,0.38,M.whiteG,0,0.05,0,n);box(0.44,0.03,0.4,M.oak,0,0.55,0,n);cyl(0.08,0.11,0.07,accMat.anak,0,0.58,0,n);cyl(0.012,0.012,0.22,accMat.anak,0,0.6,0,n);sph(0.1,accMat.anak,0,0.86,0,n,1,0.55,1);sph(0.04,M.bulb,0,0.82,0,n);plant(0.13,0.1,0.35,n,M.pot,0.58)}
-{const g=wg('x',8.7,-1,4.2);box(0.5,2.4,0.3,M.oak,0,0,0.15,g);const ni=flatShape(archShape(0.4,2.2),M.paint('#f5eee3'),0.02);ni.position.set(0,0.1,0.25);g.add(ni);const tl=tubeOf(archShape(0.4,2.2),0.008);tl.position.set(0,0.1,0.27);g.add(tl);
- for(const y of [0.55,1.0,1.45,1.9])box(0.4,0.025,0.26,M.oak,0,y,0.16,g);books(g,-0.16,1.03,0.16,5);plant(0.05,0.15,0.4,g,M.pot,1.475);const bm=fab('#c79f6e');sph(0.07,bm,-0.05,0.65,0.15,g);sph(0.05,bm,-0.05,0.77,0.15,g);books(g,-0.15,0.58,0.16,3);
- hot(g,'anak','Rak ceruk lengkung','Rak tinggi berceruk lengkung ber-LED untuk buku dan mainan, di antara pintu dan lemari.')}
-{const g=wg('x',8.7,-1,5.2);box(1.4,0.9,0.52,accMat.anak,0,0,0.26,g);box(1.4,1.7,0.52,M.whiteG,0,0.9,0.26,g);box(0.003,2.5,0.005,M.blackM,0,0.05,0.522,g);for(const s of [-1,1])cyl(0.07,0.07,0.01,M.oak,s*0.3,1.2,0.53,g).rotation.x=Math.PI/2;hot(g,'anak','Lemari pakaian dua warna','Lemari tinggi 1,40 m: bawah hijau sage, atas putih. Butuh ruang bebas ±60 cm di depannya.')}
+{const g=wg('x',8.7,-1,4.2);const bk=M.paint('#f5eee3');box(0.5,2.4,0.02,bk,0,0,0.01,g);for(const x of [-0.24,0.24])box(0.02,2.4,0.28,M.oak,x,0,0.14,g);box(0.5,0.02,0.28,M.oak,0,2.38,0.14,g);box(0.46,0.1,0.26,M.oak,0,0,0.15,g);
+ const fr=new S.Shape();fr.moveTo(-0.25,0);fr.lineTo(0.25,0);fr.lineTo(0.25,2.4);fr.lineTo(-0.25,2.4);fr.lineTo(-0.25,0);fr.holes.push(new S.Path(archShape(0.4,2.2).getPoints(40).map(p=>new S.Vector2(p.x,p.y+0.1))));const fm=flatShape(fr,M.oak,0.02);fm.position.z=0.28;g.add(fm);
+ const tl=tubeOf(archShape(0.4,2.2),0.008);tl.position.set(0,0.1,0.27);g.add(tl);const gl=new S.Mesh(new S.PlaneGeometry(0.42,2.2),M.wash);gl.position.set(0,1.2,0.025);gl.rotation.z=Math.PI;g.add(gl);
+ for(const y of [0.5,0.95,1.4,1.85]){box(0.44,0.025,0.25,M.oak,0,y,0.15,g);box(0.4,0.012,0.012,M.led,0,y-0.014,0.25,g,false)}
+ books(g,-0.19,0.525,0.14,7);books(g,-0.18,1.425,0.14,4);
+ const bm=fab('#c79f6e');sph(0.06,bm,0.12,0.6,0.14,g);sph(0.045,bm,0.12,0.7,0.14,g);for(const s2 of [-1,1])sph(0.018,bm,0.12+s2*0.035,0.74,0.14,g);
+ const bc=['#e74c3c','#f4d35e','#2f6db5','#7fb069'];for(let k=0;k<4;k++)box(0.05,0.05,0.05,std({color:bc[k],roughness:.5}),-0.14+(k%2)*0.055,0.975+Math.floor(k/2)*0.05,0.12+(k%2)*0.02,g);sph(0.05,std({color:'#e67e22',roughness:.4}),0.12,1.025,0.14,g);
+ {const car=new S.Group();car.position.set(0.1,1.425,0.14);g.add(car);box(0.12,0.04,0.06,std({color:'#c0392b',roughness:.3,metalness:.3}),0,0.012,0,car);box(0.06,0.03,0.05,M.glass,-0.01,0.05,0,car);for(const [a,b] of [[-0.04,-0.032],[0.04,-0.032],[-0.04,0.032],[0.04,0.032]]){const w=cyl(0.012,0.012,0.01,M.tire,a,0.012,b,car,10);w.rotation.x=Math.PI/2}}
+ const dn=fab('#7fb069');sph(0.05,dn,-0.12,1.9,0.14,g,1.3,0.9,1);sph(0.03,dn,-0.05,1.95,0.14,g);plant(0.1,0.14,0.35,g,M.pot,1.875);
+ cyl(0.03,0.03,0.12,std({color:'#2f6db5',roughness:.4}),0.0,2.0,0.12,g,12);const rk=new S.Mesh(new S.ConeGeometry(0.03,0.06,12),std({color:'#e74c3c',roughness:.4}));rk.position.set(0,2.15,0.12);g.add(rk);
+ hot(g,'anak','Rak ceruk lengkung ber-LED','Rak tinggi berbingkai lengkung kayu dengan LED di tepi lengkung dan di bawah setiap rak. Isinya buku cerita, boneka beruang, balok warna-warni, bola, mobil mainan, boneka dinosaurus, roket mainan, dan tanaman kecil.')}
+wardrobe2('x',8.7,-1,5.2,1.4,2.5,0.52,'anak',accMat.anak,'Lemari pakaian dua warna');
 {const g=wg('x',5.2,1,3.48);box(0.78,0.04,0.55,M.oak,0,0.74,0.275,g);box(0.38,0.3,0.5,M.whiteG,0.18,0.44,0.27,g);box(0.04,0.74,0.5,M.oak,-0.37,0,0.27,g);for(const y of [1.35,1.75]){box(0.78,0.03,0.22,M.oak,0,y,0.11,g);box(0.74,0.012,0.012,M.led,0,y-0.012,0.2,g,false)}books(g,-0.3,1.38,0.1,6);const bm=fab('#d8c3a3');sph(0.06,bm,0.25,1.83,0.1,g);sph(0.045,bm,0.25,1.93,0.1,g);plant(0.05,0.1,0.35,g,M.pot,1.78);
  cyl(0.06,0.08,0.02,accMat.anak,-0.28,0.78,0.3,g);cyl(0.008,0.008,0.3,accMat.anak,-0.28,0.79,0.3,g);sph(0.07,accMat.anak,-0.25,1.1,0.3,g,1,0.6,1);box(0.3,0.005,0.22,M.white,0.05,0.78,0.3,g);
  hot(g,'anak','Meja belajar','Meja belajar menempel di dinding kiri dengan rak dinding ber-LED. Tinggi meja ±75 cm, kursi ±45 cm.')}
@@ -890,9 +929,7 @@ slats('x',13.7,-1,5.06,5.92,0,2.8,M.oak);
  for(const s of [-1,1]){box(0.78,0.16,0.34,M.creamF,s*0.45,0.61,0.8,g);box(0.5,0.38,0.1,accMat.utama,s*0.48,0.65,0.62,g).rotation.x=-0.25}box(0.5,0.32,0.1,M.creamF,0,0.65,0.55,g).rotation.x=-0.25;
  hot(g,'utama','Kasur berlapis kain hijau','Kasur 180 × 200 cm pada posisi denah, kepala di dinding dapur dan sisi rapat ke dinding ruang keluarga. LED di bawah rangka membuat kasur tampak melayang.')}
 {const g=wg('x',13.7,-1,5.25);box(0.45,0.16,0.4,M.whiteG,0,0.45,0.2,g);box(0.47,0.03,0.42,M.oak,0,0.61,0.21,g);box(0.4,0.012,0.012,M.led,0,0.44,0.35,g,false);vase(0.1,0.64,0.2,M.whiteG,0.24,0.07,g);plant(0.1,0.2,0.5,g,M.pot,0.88);for(const [x,y] of [[-0.12,1.45],[0.05,1.3]]){cyl(0.003,0.003,2.95-y,M.black,x,y,0.25,g);sph(0.09,M.bulb,x,y,0.25,g)}hot(g,'utama','Nakas melayang dan lampu gantung','Nakas menempel dinding dengan LED di bawahnya, plus dua lampu gantung bola dekoratif.')}
-{const g=wg('x',8.7,1,4.96);box(1.92,2.75,0.6,M.whiteG,0,0,0.3,g);for(let i=0;i<4;i++)box(0.003,2.6,0.005,M.blackM,-0.72+i*0.48,0.08,0.602,g);for(const p of [-0.5,-0.02,0.46])box(0.02,0.55,0.02,M.gold,p,1.0,0.615,g);
- box(0.44,2.4,0.55,M.oak,-0.72,0.18,0.29,g);for(const y of [0.7,1.2,1.7])box(0.42,0.025,0.5,M.oak,-0.72,y,0.3,g);plant(-0.72,0.3,0.4,g,M.pot,1.725);books(g,-0.88,1.22,0.35,4);
- hot(g,'utama','Lemari pakaian tinggi','Lemari putih setinggi plafon dengan rak terbuka kayu ber-LED, di dinding seberang kasur.')}
+wardrobe2('x',8.7,1,4.96,1.92,2.75,0.6,'utama',null,'Lemari pakaian tinggi');
 {const g=wg('z',6.0,-1,12.55);box(0.8,0.16,0.4,M.whiteG,0,0.72,0.2,g);box(0.75,0.012,0.012,M.led,0,0.71,0.35,g,false);
  const mr=flatShape(ellShape(0.28,0.5),M.mirror,0.015);mr.position.set(0,1.5,0.025);g.add(mr);const bk=flatShape(ellShape(0.31,0.53),M.led,0.01);bk.position.set(0,1.5,0.012);g.add(bk);vase(-0.25,0.88,0.2,M.gold,0.12,0.04,g);
  const pf=cyl(0.2,0.2,0.4,accMat.utama,0,0,0.55,g);cyl(0.2,0.2,0.03,M.gold,0,0,0.55,g);hot(g,'utama','Meja rias dengan cermin oval ber-LED','Meja rias melayang dengan cermin oval bercahaya di belakangnya dan pouf hijau, di samping jendela.')}
